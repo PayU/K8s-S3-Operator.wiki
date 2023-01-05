@@ -1,18 +1,15 @@
 The design is divided to 3 main flows, [creation](##creation-flow), [deletion](##deletion-flow) and [update](##update-flow).
 The operator manage only buckets that has specific tag that define in the operator. 
 ## creation-flow ##
-a
-a
-a
-a
+TODO
 ## deletion-flow
 The deletion flow support from safety reasons only deletion of buckets that the operator manage.   
-
+TODO
 
 
 ## update-flow
-The deletion flow support from safety reasons only deletion of buckets that the operator manage.   
-
+The update flow support from safety reasons only deletion of buckets that the operator manage.   
+TODO
 
 ## authentication
 One of the important things the operator dealing with is pass permissions to bucket by K8S service account.  
@@ -31,5 +28,11 @@ metadata:
 
 ```
 
-#### authentication-flow
+### authentication-flow
 One of the required fields of Kubernetes s3bucket custom resource is "serviceaccount", this field define the name of service account to create or update.   
+
+#### create-serviceaccount
+a
+
+#### update-serviceaccount
+Update service account flow add iam annotation to the service account that define in the s3bucket custom resource, if the annotation not exists, if the annotation is already exists with different role , The flow is finish  with error.
