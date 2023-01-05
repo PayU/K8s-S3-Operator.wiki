@@ -12,3 +12,24 @@ The deletion flow support from safety reasons only deletion of buckets that the 
 
 ## update-flow
 The deletion flow support from safety reasons only deletion of buckets that the operator manage.   
+
+
+## authentication
+One of the important things the operator dealing with is pass permissions to bucket by K8S service account.  
+The authorization for bucket will pass by specific [AWS iam-role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html),the iam-role  will get access only to the specific bucket.  
+
+The authorization will pass to the using app by K8S service account with [iam annotation](https://docs.aws.amazon.com/eks/latest/userguide/associate-service-account-role.html).  
+example:
+```YAML
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ServiceAccountName
+  namespace: NameSpace
+  annotations: eks.amazonaws.com/role-arn: arn:aws:iam::111122223111:role/role-name
+
+
+```
+
+#### authentication-flow
+One of the required fields of Kubernetes s3bucket custom resource is "serviceaccount", this field define the name of service account to create or update.   
