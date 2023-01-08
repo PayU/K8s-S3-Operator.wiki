@@ -6,7 +6,9 @@ The Reconcile loop of the operator is trigged by events and then decide to which
 ## creation-flow ##
 The creation flow start with validations and [authentication flow](authentication-flow).
 After the authentication flow finished without error the operator continue to bucket creation.  
-Create S3 bucket in AWS account with the same name of the k8s resource, puts the tags that appear in the k8s resource and add to them the default tag `"createdBy":"s3Operator"`. Create iam-role with access to s3 bucket, add bucket policy with the iam-role, add buckut encrypt if specify encryption in the k8s resource.  
+Create S3 bucket in AWS account with the same name of the k8s resource, puts the tags that appear in the k8s resource and add to them the default tag `"createdBy":"s3Operator"`. Create iam-role with access to s3 bucket, add bucket policy with the iam-role, add buckut encrypt if specify encryption in the k8s resource. 
+![image](https://user-images.githubusercontent.com/63297412/211195814-e4db3e54-87ef-464a-80b1-1dc756b96549.png)
+ 
 ## deletion-flow
 The deletion flow support from safety reasons only deletion of buckets that the operator manage.   
 ![image](https://user-images.githubusercontent.com/63297412/211185445-754ecaed-c14a-46d1-a888-50f43dfd6ab0.png)
