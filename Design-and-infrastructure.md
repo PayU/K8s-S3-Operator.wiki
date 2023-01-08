@@ -1,4 +1,4 @@
-The design is divided to 3 main flows, [creation](##creation-flow), [deletion](##deletion-flow) and [update](##update-flow).  
+The design is divided to 3 main flows, [creation-flow](##creation-flow), [deletion-flow](##deletion-flow) and [update](##update-flow).  
 The operator manage only buckets that has specific tag that define in the operator.  
 The Reconcile loop of the operator is trigged by events and then decide to which flow to go.
 ![image](https://user-images.githubusercontent.com/63297412/211186006-8eab3525-07eb-4b16-acd8-1d5ed1a6e49b.png)
