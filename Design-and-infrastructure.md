@@ -10,8 +10,11 @@ The deletion flow support from safety reasons only deletion of buckets that the 
 ![image](https://user-images.githubusercontent.com/63297412/211185445-754ecaed-c14a-46d1-a888-50f43dfd6ab0.png)
 
 ## update-flow
-The update flow support from safety reasons only deletion of buckets that the operator manage.   
-TODO
+The update flow support from safety reasons only update of buckets that the operator manage.   
+The update flow update the tags of bucket. Each tag that the operator add, the operator add to the tag key constant prefix.  
+This prefix let us recognize which tags was added by the operator and to only edit or removes those.  
+![image](https://user-images.githubusercontent.com/63297412/211191884-dbebec1f-0b89-4395-acc6-b0329423603e.png)
+
 
 ## authentication
 One of the important things the operator dealing with is pass permissions to bucket by K8S service account.  
