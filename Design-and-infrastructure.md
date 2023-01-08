@@ -1,9 +1,9 @@
-The design is divided to 3 main flows, [creation](##creation-flow), [deletion](##deletion-flow) and [update](##update-flow).  
+The design is divided to 3 main flows, [creation](##creation), [deletion](##deletion-flow) and [update](##update-flow).  
 The operator manage only buckets that has specific tag that define in the operator.  
 The Reconcile loop of the operator is trigged by events and then decide to which flow to go.
 ![image](https://user-images.githubusercontent.com/63297412/211186006-8eab3525-07eb-4b16-acd8-1d5ed1a6e49b.png)
 
-## creation-flow
+## creation
 The creation flow start with validations and [authentication flow](authentication-flow).
 After the authentication flow finished without error the operator continue to bucket creation.  
 Create S3 bucket in AWS account with the same name of the k8s resource, puts the tags that appear in the k8s resource and add to them the default tag `"createdBy":"s3Operator"`. Create iam-role with access to s3 bucket, add bucket policy with the iam-role, add buckut encrypt if specify encryption in the k8s resource. 
