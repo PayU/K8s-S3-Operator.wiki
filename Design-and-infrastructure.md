@@ -51,3 +51,6 @@ If found the operator will send post request to add the service account to the u
 Update service account flow add iam annotation to the service account that define in the s3bucket custom resource, if the annotation not exists, if the annotation is already exists with different role , The flow is finish  with error.
 
 #### Auth-server
+The auth server is the service you using for authenticate service account and validate that specific app and image can be deploy with the specific service account. You may use [admission control](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/) as auth server.
+Important : for the operator the auth server will have to have endpoint for adding new service account.
+The authentication against the auth serve is by passing the operator [service account token](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#service-account-tokens) in the header of the request.
