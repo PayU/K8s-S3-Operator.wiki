@@ -38,10 +38,14 @@ metadata:
 ```
 
 ### authentication-flow
-One of the required fields of Kubernetes s3bucket custom resource is "serviceaccount", this field define the name of service account to create or update.   
+One of the required fields of Kubernetes s3bucket custom resource is "serviceaccount", this field define the name of service account to create or to update.   
 
 #### create-serviceaccount
-a
+Create service account flow starts with create service account with given name from the s3bucket resource.  
+After it its looking for pod controller( deployment, statefulSet, job, daemonSet)that match the selector resource field and have the specific service account. If not found the flow will finish with error and the service account will be deleted.  
+If found the operator will send post request to add the service account to the using [Auth-server](Auth-server)
 
 #### update-serviceaccount
 Update service account flow add iam annotation to the service account that define in the s3bucket custom resource, if the annotation not exists, if the annotation is already exists with different role , The flow is finish  with error.
+
+#### Auth-server
