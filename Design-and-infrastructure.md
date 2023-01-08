@@ -38,7 +38,9 @@ metadata:
 ```
 
 ### authentication-flow
-One of the required fields of Kubernetes s3bucket custom resource is "serviceaccount", this field define the name of service account to create or to update.   
+One of the required fields of Kubernetes s3bucket custom resource is "serviceaccount", this field define the name of service account to create or to update.
+![image](https://user-images.githubusercontent.com/63297412/211198241-3ccd711f-bbef-4d28-b7a7-d257afe35753.png)
+   
 
 #### create-serviceaccount
 Create service account flow starts with create service account with given name from the s3bucket resource.  
