@@ -11,10 +11,11 @@ S3-Operator is a [kubernetes operator](https://kubernetes.io/docs/concepts/exten
 
 ---
 
-Development prerequisites
+### Development prerequisites
 
-
-
+* `kubebuilder`
+* `kind`
+* `localstack`
 
 
 
