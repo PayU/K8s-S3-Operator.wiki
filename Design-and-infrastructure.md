@@ -57,4 +57,20 @@ Update service account flow add iam annotation to the service account that defin
 #### Auth-server
 The auth server is the service you using for authenticate service account and validate that specific app and image can be deploy with the specific service account. You may use [admission control](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/) as auth server.
 Important : for the operator the auth server will have to have endpoint for adding new service account.
-The authentication against the auth serve is by passing the operator [service account token](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#service-account-tokens) in the header of the request.
+The authentication against the auth serve is by passing the operator [service account token](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#service-account-tokens) in the header of the request.  
+  
+The post request to the auth server:
+The headers include the operator service account token
+The body can be modified - as part of the operator the operator deploy config map that define map that the keys are the keys for the body request, and the values are path from where to take that values from the configuration of the deploying app.  
+Example:  
+``` YAML
+kind: ConfigMap 
+apiVersion: v1 
+metadata:
+  name: config-map-body
+  namespace: k8s-s3-operator-system 
+data:
+  img: spec.template.spec.Containers[0].Image
+  serviceaccount: spec.template.spec.ServiceAccountName
+```
+This example define for the body of the post request two keys (img, serviceaccount) and the values will be take for example from the deployment configuration.
