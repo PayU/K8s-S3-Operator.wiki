@@ -1,4 +1,3 @@
-### Feature state
 #### creation
 
 - [x] create s3 bucket
@@ -14,3 +13,10 @@
 #### deletion 
 - [x] delete s3 bucket
 - [x] delete IAM role
+
+#### supported pod controller
+- [x] Deployment
+- [x] StatefulSet
+- [x] Job
+- [x] DemonSet
+
