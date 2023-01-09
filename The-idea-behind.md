@@ -24,7 +24,7 @@ The Kubernetes API server receives the file describing the S3Bucket resource and
 
 If the user is authorized and the S3Bucket resource is valid, the Kubernetes API server writes S3Bucket resource to its etcd data store and then responds back to the user that the S3Bucket resource has been created.
 
-At this point, the s3Operator, which is running on a Kubernetes worker node within the context of a normal Kubernetes Pod, is notified (5) that a new S3Bucket resource has been created.
+At this point, the s3Operator, which is running on a Kubernetes worker node within the context of a normal Kubernetes Pod, is notified that a new S3Bucket resource has been created.
 
 The s3Operator  start flow of creation that part of it is  communicates with the AWS account, creates s3 bucket, iam role and bucket policy. After communicating with the AWS account, the s3Operator then calls the Kubernetes API server to update the S3Bucket resource Status with the status of the bucket (ready/failed).
 
