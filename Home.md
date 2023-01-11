@@ -25,7 +25,7 @@ S3-Operator is a [kubernetes operator](https://kubernetes.io/docs/concepts/exten
 
 ### Giant's shoulders
 
-Kudos to all the people that make this project possible
+Kudos to all the people that made this project possible
 
 - [kubebuilder](https://book.kubebuilder.io/)
 - [Kubernetes](https://github.com/kubernetes/kubernetes)
